@@ -1,4 +1,5 @@
 require("dotenv").config(); // ALLOWS ENVIRONMENT VARIABLES TO BE SET ON PROCESS.ENV SHOULD BE AT TOP
+const Post = require("./models/Post.js");
 
 const express = require("express");
 const app = express();
@@ -48,4 +49,13 @@ app.use((err, req, res, next) => {
 
 // Listen on pc port
 const PORT = 3000;
-app.listen(PORT, () => console.log(`Server running on PORT ${PORT}`));
+app.listen(PORT, async () => {
+  console.log(`Server running on PORT ${PORT}`);
+  console.log();
+  var post = new Post("title", "body");
+  console.log(post);
+  var resp = await post.save();
+  console.log(resp);
+  let [response, _] = await Post.findById(20);
+  console.log(response);
+});
