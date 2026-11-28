@@ -6,10 +6,6 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/atl987/WebOhjelmointi2.git"
-  },
   "keywords": [],
   "type": "commonjs",
   "bugs": {
@@ -25,5 +21,8 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "mysql2": "^3.24.6"
+  },
+  "allowScripts": {
+    "vite@8.3.8": true
   }
 }

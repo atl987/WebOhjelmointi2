@@ -41,6 +41,9 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
+  "allowScripts": {
+    "vite@8.3.8": true
+  },
   "include": ["src/**/*", "hello.ts"],
   "exclude": ["node_modules"]
 }
