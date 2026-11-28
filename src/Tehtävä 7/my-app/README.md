@@ -1,3 +1,3 @@
 aloittaaksesi ohjelman aja
 npm start -- käynnistää palvelimen
-npm run dev -- käynnistää react sivun osoitteesee http://localhost/5137
+npm run dev -- käynnistää web käyttöliittymän osoitteeseen http://localhost/5137

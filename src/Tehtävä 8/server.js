@@ -13,7 +13,8 @@
 
 //  (5 pistettä)
 
-// 2)     Toteuta React:lla käyttöliittymä, jonka avulla voit lukea sekä lisätä, päivittää ja poistaa urheilijoita tietokantaan käyttäen vaiheen 1 backendiä. Yritä käyttää arkkitehtuurina ContextAPI:ia sovellettuna funktionaalisiin komponentteihin - samalla mallilla kuin aikaisemmassa harjoituksessa. (5 pistettä)
+// 2)     Toteuta React:lla käyttöliittymä, jonka avulla voit lukea sekä lisätä, päivittää ja poistaa urheilijoita tietokantaan käyttäen vaiheen 1 backendiä.
+// Yritä käyttää arkkitehtuurina ContextAPI:ia sovellettuna funktionaalisiin komponentteihin - samalla mallilla kuin aikaisemmassa harjoituksessa. (5 pistettä)
 
 // 3)     Ota Bootstrap (tai esim. Tailwind CSS) käyttöön käyttöliittymässä. Tyyli on vapaa ts. saat itse valita tarkemmin tyylin. (2 pistettä)
 
