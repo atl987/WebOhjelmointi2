@@ -35,7 +35,7 @@ app.use(express.json()); // parse json bodies in the request object
 
 app.use(function (req, res, next) {
   // Website you wish to allow to connect
-  res.setHeader("Access-Control-Allow-Origin", "http://localhost");
+  res.setHeader("Access-Control-Allow-Origin", "http://localhost:5173");
 
   // Request methods you wish to allow
   res.setHeader(
@@ -78,6 +78,4 @@ app.use((err, req, res, next) => {
 const PORT = 3000;
 app.listen(PORT, async () => {
   console.log(`Server running on PORT ${PORT}`);
-  let ath = await Athlete.readall();
-  // console.log(ath);
 });
