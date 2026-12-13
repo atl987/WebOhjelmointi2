@@ -1,5 +1,5 @@
 import "../App.css";
-import Athlete from "./Athlete";
+import AthleteBrowse from "./AthleteBrowse";
 import { createElement } from "react";
 import {
   Badge,
@@ -30,9 +30,9 @@ async function getAllAthletes(setAthletes) {
     });
 }
 export default function AthleteView({ athletes, setAthletes }) {
+  console.log(athletes);
   return (
     <>
-      <Toaster></Toaster>
       <Card>
         <CardHeader>
           <CardTitle>Urheilijat</CardTitle>
@@ -43,18 +43,10 @@ export default function AthleteView({ athletes, setAthletes }) {
       </Card>
       <ul>
         {athletes.map((athlete) => (
-          <Athlete
-            key={athlete.athlete_id}
-            athlete_id={athlete.athlete_id}
-            firstname={athlete.firstname}
-            surname={athlete.surname}
-            callname={athlete.callname}
-            birthday={athlete.birthday}
-            linktophoto={athlete.linktophoto}
-            sport={athlete.sport}
-            accolades={athlete.accolades}
+          <AthleteBrowse
+            athlete={athlete}
             setAthletes={setAthletes}
-          ></Athlete>
+          ></AthleteBrowse>
         ))}
       </ul>
     </>

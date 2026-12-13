@@ -24,7 +24,10 @@
 
 // Huom! Palauta myös tietokannan luontiskripti - helpottaa tehtävän ratkaisun tarkastamista.
 
-require("dotenv").config(); // ALLOWS ENVIRONMENT VARIABLES TO BE SET ON PROCESS.ENV SHOULD BE AT TOP
+require("dotenv").config({
+  debug: true,
+  path: `./src/Tehtävä 8/.env`,
+}); // ALLOWS ENVIRONMENT VARIABLES TO BE SET ON PROCESS.ENV SHOULD BE AT TOP
 
 const express = require("express");
 const Athlete = require("./models/athlete");
@@ -75,7 +78,7 @@ app.use((err, req, res, next) => {
 });
 
 // Listen on pc port
-const PORT = 3000;
+const PORT = process.env.SERVER_PORT;
 app.listen(PORT, async () => {
   console.log(`Server running on PORT ${PORT}`);
 });

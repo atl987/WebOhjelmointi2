@@ -2,7 +2,7 @@ const Athlete = require("../models/athlete.js");
 
 exports.getbyid = async (req, res, next) => {
   try {
-    const id = req.params.id;
+    const id = req.params.athlete_id;
     const athlete = await Athlete.readbyid(id);
     res.status(200).json(athlete);
   } catch (error) {
@@ -23,21 +23,24 @@ exports.getall = async (req, res, next) => {
 
 exports.create = async (req, res, next) => {
   try {
+    console.log(req.body);
+
     let {
-      id,
       firstname,
       surname,
       callname,
+      weight,
       birthday,
       linktophoto,
       sport,
       accolades,
     } = req.body;
     let athlete = new Athlete(
-      id,
+      0,
       firstname,
       surname,
       callname,
+      weight,
       birthday,
       linktophoto,
       sport,
@@ -57,6 +60,7 @@ exports.update = async (req, res, next) => {
       firstname,
       surname,
       callname,
+      weight,
       birthday,
       linktophoto,
       sport,
@@ -67,6 +71,7 @@ exports.update = async (req, res, next) => {
       firstname,
       surname,
       callname,
+      weight,
       birthday,
       linktophoto,
       sport,
@@ -81,7 +86,7 @@ exports.update = async (req, res, next) => {
 };
 exports.deletebyid = async (req, res, next) => {
   try {
-    let id = Number(req.params.id);
+    let id = Number(req.params.athlete_id);
     await Athlete.delete(id);
     res.status(200).json({ message: `Athlete with id ${id} was deleted` });
   } catch (error) {

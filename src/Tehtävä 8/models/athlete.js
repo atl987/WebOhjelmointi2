@@ -8,6 +8,7 @@ class Athlete {
     firstname,
     surname,
     callname,
+    weight,
     birthday,
     linktophoto,
     sport,
@@ -17,25 +18,30 @@ class Athlete {
     this.firstname = firstname;
     this.surname = surname;
     this.callname = callname;
-
+    this.weight = weight;
     this.birthday = dateTimeParser(birthday);
     this.linktophoto = linktophoto;
     this.sport = sport;
     //empty array of accolades intrepeted as no accoaldes, undefined intrepeted as dont touch accolades
     this.accolades = accolades;
   }
-  static DateParser(datetime) {
-    return createdDate;
-  }
+
   //saves instance of athlete to mariadb with INSERT statement
   async save() {
-    const sql = `INSERT INTO athlete(firstname, surname, callname, birthday, linktophoto, sport) VALUES(${this.firstname},${this.surname},${this.callname},${this.birthday},${this.linktophoto},${this.sport})`;
+    const sql = `INSERT INTO athlete(firstname, surname, callname, weight, birthday, linktophoto, sport) VALUES(
+"${this.firstname}",
+"${this.surname}",
+"${this.callname}",
+"${this.weight}",
+"${this.birthday}",
+"${this.linktophoto}",
+"${this.sport}")`;
 
     const [newAthlete, _] = await db.execute(sql);
 
     if (this.accolades !== undefined) {
       //add each accolade in accolades array to accolade table
-      this.accolades.array.forEach(async (element) => {
+      this.accolades.forEach(async (element) => {
         const newAccolade = new Accolade(
           element.accolade_id,
           element.rank,
@@ -55,6 +61,7 @@ class Athlete {
 firstname="${this.firstname}",
 surname="${this.surname}",
 callname ="${this.callname}",
+weight="${this.weight}",
 birthday="${this.birthday}",
 linktophoto="${this.linktophoto}",
 sport="${this.sport}"

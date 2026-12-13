@@ -9,14 +9,14 @@
 // });
 
 // module.exports = pool.promise();
-require("dotenv").config();
+require("dotenv").config({ debug: true, path: "./src/Tehtävä 8/.env" });
 const mysql = require("mysql2");
 
 const pool = mysql.createPool({
-  host: "localhost",
-  user: "athleteuser",
-  database: "athleteapp",
-  password: "bananas",
+  host: process.env.HOST,
+  user: process.env.DB_USER,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
 });
 
 module.exports = pool.promise();

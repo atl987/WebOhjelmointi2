@@ -11,7 +11,22 @@ import {
   MenubarSeparator,
 } from "@bruceblay/materia-ui";
 import AthleteView from "./AtheletesView";
+import AthleteAdd from "./AthleteAdd";
+import AthleteBrowse from "./AthleteBrowse";
+import { useState } from "react";
 export default function MenuView({ athletes, setAthletes }) {
+  // console.log(athletes);
+  var _new = {
+    athlete_id: "",
+    firstname: "",
+    surname: "",
+    callname: "",
+    birthday: "",
+    linktophoto: "",
+    sport: "",
+    accolades: [],
+  };
+  const [newAthlete, setNewAthlete] = useState(_new);
   return (
     <Tabs defaultValue="all">
       <TabsList aria-label="Item tabs">
@@ -23,6 +38,12 @@ export default function MenuView({ athletes, setAthletes }) {
           athletes={athletes}
           setAthletes={setAthletes}
         ></AthleteView>
+      </TabsPanel>
+      <TabsPanel value="add">
+        <AthleteAdd
+          newAthlete={newAthlete}
+          setNewAthlete={setNewAthlete}
+        ></AthleteAdd>
       </TabsPanel>
     </Tabs>
   );
