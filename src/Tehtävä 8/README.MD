@@ -1,6 +1,6 @@
-käyttääksesi ohjelmaa, käynnistä palvelin komennolla
+käyttääksesi ohjelmaa, käynnistä palvelin "Tehtävä 8"-kansiossa komennolla
 npm start
-ja web-käyttöliityymä komennolla
+ja web-käyttöliityymä athlete-app kansiossa komennolla
 npm run dev
 
 Toimiakseen Kansioon "Tehtävä 8" täytyy lisätä .env tiedosto seuraavilla arvoilla:
