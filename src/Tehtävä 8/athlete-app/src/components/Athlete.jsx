@@ -20,8 +20,18 @@ import {
 } from "@bruceblay/materia-ui";
 
 function AccoladeLoop(accolade, i, lenght) {
+  console.log("acccoladeLoop");
+  console.log("accolade", accolade);
+  console.log("i", i);
+
   if (i + 1 !== lenght) {
-    return <Accolade accolade={accolade} display="inline"></Accolade>;
+    return (
+      <Accolade
+        key={crypto.randomUUID()}
+        accolade={accolade}
+        display="inline"
+      ></Accolade>
+    );
   } else {
     var empty = {
       accolade_id: accolade.accolade_id + 1,
@@ -29,8 +39,16 @@ function AccoladeLoop(accolade, i, lenght) {
     };
     return (
       <>
-        <Accolade accolade={accolade} display="inline"></Accolade>
-        <Accolade accolade={empty} display="none"></Accolade>
+        <Accolade
+          key={crypto.randomUUID()}
+          accolade={accolade}
+          display="inline"
+        ></Accolade>
+        <Accolade
+          key={crypto.randomUUID()}
+          accolade={empty}
+          display="none"
+        ></Accolade>
       </>
     );
   }
@@ -47,7 +65,6 @@ export default function Athlete({ athlete, setAthletes }) {
   const [callname, setCallname] = useState(athlete.callname);
   const [weight, setWeight] = useState(athlete.weight);
   const local = new Date(athlete.birthday).toLocaleDateString();
-  console.log(local);
   const [birthday, setBirthday] = useState(local);
   const [linktophoto, setLink] = useState(athlete.linktophoto);
   const [sport, setSport] = useState(athlete.sport);
@@ -112,6 +129,17 @@ export default function Athlete({ athlete, setAthletes }) {
       </CollapsibleContent>
       <CollapsibleContent>
         <Field>
+          <FieldLabel htmlFor="name">Paino</FieldLabel>
+          <Input
+            id={"weight_ath_" + athlete_id}
+            disabled={true}
+            value={weight}
+            onChange={(e) => setWeight(e.target.value)}
+          />
+        </Field>
+      </CollapsibleContent>
+      <CollapsibleContent>
+        <Field>
           <FieldLabel htmlFor="name">Syntymäpäivä</FieldLabel>
           <Input
             id={"birthday_ath_" + athlete_id}
@@ -148,6 +176,7 @@ export default function Athlete({ athlete, setAthletes }) {
         AccoladeLoop(accolade, i, accolades.length),
       )}
       <Accolade
+        key={crypto.randomUUID()}
         accolade={{ accolade_id: 0, athlete_id: athlete_id }}
         display="none"
       ></Accolade>

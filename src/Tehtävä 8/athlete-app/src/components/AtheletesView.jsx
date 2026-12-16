@@ -1,5 +1,6 @@
 import "../App.css";
 import AthleteBrowse from "./AthleteBrowse";
+
 import { createElement } from "react";
 import {
   Badge,
@@ -14,6 +15,7 @@ import {
   Toaster,
   createToaster,
 } from "@bruceblay/materia-ui";
+
 async function getAllAthletes(setAthletes) {
   console.log("getAllAthletes start");
   const fullUrl = "http://localhost:3000/athletes";
@@ -25,6 +27,7 @@ async function getAllAthletes(setAthletes) {
       return res.json();
     })
     .then((data) => {
+      console.log("data", data);
       setAthletes(data);
       // setStatus("ready");
     });
@@ -38,12 +41,14 @@ export default function AthleteView({ athletes, setAthletes }) {
           <CardTitle>Urheilijat</CardTitle>
         </CardHeader>
         <ButtonGroup>
-          <Button onClick={() => getAllAthletes(setAthletes)}>Hae</Button>
+          <Button onClick={() => getAllAthletes(setAthletes)}>Päivitä</Button>
         </ButtonGroup>
       </Card>
       <ul>
         {athletes.map((athlete) => (
           <AthleteBrowse
+            key={athlete.athlete_id}
+            athletes={athletes}
             athlete={athlete}
             setAthletes={setAthletes}
           ></AthleteBrowse>

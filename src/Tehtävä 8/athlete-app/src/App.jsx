@@ -2,7 +2,9 @@ import "./App.css";
 import MenuView from "./components/MenuView";
 import { useEffect, useState } from "react";
 import CONSTANTS from "./constants.js";
+
 const SERVER_PORT = CONSTANTS.SERVER_PORT;
+
 function App() {
   const [athletes, setAthletes] = useState([]);
   const [status, setStatus] = useState("loading");

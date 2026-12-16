@@ -1,5 +1,5 @@
 import AddAccolade from "./AddAccolade";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "@bruceblay/materia-ui/styles.css";
 import { CheckInput } from "./InputChecker";
 import CONSTANTS from "../constants.js";
@@ -39,6 +39,22 @@ const emptyAthlete = {
   sport: "",
   accolades: [],
 };
+async function getAllAthletes(setAthletes) {
+  console.log("getAllAthletes start");
+  const fullUrl = "http://localhost:3000/athletes";
+  fetch(fullUrl, {
+    method: "GET",
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      console.log("data", data);
+      setAthletes(data);
+      // setStatus("ready");
+    });
+}
 function createAthlete() {
   var firstname = document.getElementById("firstname_ath_").value;
   var surname = document.getElementById("surname_ath_").value;
@@ -113,22 +129,22 @@ function ResetFields(setters) {
   setLink("");
   setSport("");
 }
-function ClickAddAthlete(setters, newAthlete) {
+async function ClickAddAthlete(setters, athletes, setAthletes) {
   console.log("ClickAddAthlete start");
   const athlete = createAthlete();
 
   const error = CheckInput(athlete);
   if (error.length === 0) {
-    console.log(athlete.birthday);
     const url = CONSTANTS.URL + CONSTANTS.SERVER_PORT + "/athletes/";
-    const res = fetch(url, {
+    const res = await fetch(url, {
       method: "POST",
       body: JSON.stringify(athlete),
       headers: { "Content-Type": "application/json" },
     });
+    console.log(res);
     if (res.ok) {
-      ResetFields(setters);
-
+      //   ResetFields(setters);
+      getAllAthletes(setAthletes);
       const timeNow = new Date().toLocaleString();
       toast("Urheilja lisätty", {
         description: timeNow,
@@ -138,7 +154,7 @@ function ClickAddAthlete(setters, newAthlete) {
     toast(error[0], error[1]);
   }
 }
-function ClickAddAccolade(setters, newAthlete) {
+function ClickAddAccolade(setters) {
   const setNewAthlete = setters[0];
   const setAccolades = setters[1];
   const setDesc = setters[2];
@@ -153,7 +169,12 @@ function ClickAddAccolade(setters, newAthlete) {
   setDate("");
 }
 
-export default function AthleteAdd({ newAthlete, setNewAthlete }) {
+export default function AthleteAdd({
+  newAthlete,
+  setNewAthlete,
+  athletes,
+  setAthletes,
+}) {
   const [accolades, setAccolades] = useState(newAthlete.accolades);
 
   const [desc, setDesc] = useState("");
@@ -185,7 +206,28 @@ export default function AthleteAdd({ newAthlete, setNewAthlete }) {
   return (
     <>
       <Collapsible defaultOpen={true}>
-        <CollapsibleTrigger>Lisää uusi urheilija</CollapsibleTrigger>
+        <CollapsibleContent>
+          <ButtonGroup>
+            <Button
+              onClick={() => ClickAddAthlete(setters, athletes, setAthletes)}
+            >
+              Lisää urheilija
+            </Button>
+            <AlertDialog>
+              <AlertDialogTrigger> Tyhjennä </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogTitle>Tyhjennä tiedot</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Haluatko tyhjentää kaikki tiedot?
+                </AlertDialogDescription>
+                <AlertDialogAction onClick={() => ClickResetFields(setters)}>
+                  Kyllä
+                </AlertDialogAction>
+                <AlertDialogCancel>Ei</AlertDialogCancel>
+              </AlertDialogContent>
+            </AlertDialog>
+          </ButtonGroup>
+        </CollapsibleContent>
         <CollapsibleContent>
           <Field>
             <FieldLabel htmlFor="name">Etunimi</FieldLabel>
@@ -308,11 +350,7 @@ export default function AthleteAdd({ newAthlete, setNewAthlete }) {
         <CollapsibleContent>
           <ButtonGroup>
             <Button
-              onClick={
-                () => {
-                  ClickAddAthlete(setters, newAthlete);
-                } /**/
-              }
+              onClick={() => ClickAddAthlete(setters, athletes, setAthletes)}
             >
               Lisää urheilija
             </Button>

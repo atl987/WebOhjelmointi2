@@ -1,5 +1,6 @@
 //if inputs are ok returns an empty array
 //if inputs are not ok returns array with message and description for Toast to show
+
 export function CheckInput(athlete) {
   //check empty
   if (
@@ -81,7 +82,16 @@ export function CheckInput(athlete) {
   return [];
 }
 function CheckDate(name, date) {
-  var dateOb = new Date(date);
+  var dateOb;
+  if (date.includes("/")) {
+    var split = date.split("/");
+    dateOb = new Date(split[2], split[1], split[0]);
+  }
+  if (date.includes(".")) {
+    var split = date.split(".");
+    dateOb = new Date(split[2], split[1], split[0]);
+  }
+
   console.log("date, dateOb, isNaN(dateOb)", date, dateOb, isNaN(dateOb));
   if (isNaN(dateOb)) {
     return [

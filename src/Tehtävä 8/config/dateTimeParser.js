@@ -1,11 +1,18 @@
 function dateTimeParser(datetime) {
   console.log("datetime:", datetime);
-  let d = new Date(datetime);
-  console.log("d:", d.toLocaleDateString());
-
+  var d;
+  if (datetime.includes("/")) {
+    var split = datetime.split("/");
+    d = new Date(split[2], split[1], split[0]);
+  }
+  if (datetime.includes(".")) {
+    var split = datetime.split(".");
+    d = new Date(split[2], split[1], split[0]);
+    console.log("d:", d.toLocaleDateString());
+  }
   let yyyy = d.getFullYear();
   console.log("yyyy", yyyy);
-  let mm = d.getMonth() + 1;
+  let mm = d.getMonth();
   console.log("mm", mm);
 
   let dd = d.getDate();

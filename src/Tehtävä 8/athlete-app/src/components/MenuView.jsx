@@ -14,8 +14,9 @@ import AthleteView from "./AtheletesView";
 import AthleteAdd from "./AthleteAdd";
 import AthleteBrowse from "./AthleteBrowse";
 import { useState } from "react";
+
 export default function MenuView({ athletes, setAthletes }) {
-  // console.log(athletes);
+  console.log(athletes);
   var _new = {
     athlete_id: "",
     firstname: "",
@@ -43,6 +44,8 @@ export default function MenuView({ athletes, setAthletes }) {
         <AthleteAdd
           newAthlete={newAthlete}
           setNewAthlete={setNewAthlete}
+          athletes={athletes}
+          setAthletes={setAthletes}
         ></AthleteAdd>
       </TabsPanel>
     </Tabs>

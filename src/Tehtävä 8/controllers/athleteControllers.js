@@ -86,7 +86,9 @@ exports.update = async (req, res, next) => {
 };
 exports.deletebyid = async (req, res, next) => {
   try {
+    console.log("req.params.athlete_id", req.params.athlete_id);
     let id = Number(req.params.athlete_id);
+    console.log("id", id);
     await Athlete.delete(id);
     res.status(200).json({ message: `Athlete with id ${id} was deleted` });
   } catch (error) {

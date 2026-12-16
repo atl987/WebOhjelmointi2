@@ -13,6 +13,6 @@ router.route("/:id").get(athleteControllers.getbyid);
 
 router.route("/update").put(athleteControllers.update);
 
-router.route("/:id").delete(athleteControllers.deletebyid);
+router.route("/:athlete_id").delete(athleteControllers.deletebyid);
 
 module.exports = router;
