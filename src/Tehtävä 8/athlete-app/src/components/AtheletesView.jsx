@@ -1,19 +1,11 @@
 import "../App.css";
 import AthleteBrowse from "./AthleteBrowse";
-
-import { createElement } from "react";
 import {
-  Badge,
   Card,
   CardHeader,
   CardTitle,
-  CardContent,
-  CardFooter,
-  Separator,
   ButtonGroup,
   Button,
-  Toaster,
-  createToaster,
 } from "@bruceblay/materia-ui";
 
 async function getAllAthletes(setAthletes) {

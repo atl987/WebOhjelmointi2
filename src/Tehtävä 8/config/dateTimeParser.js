@@ -10,6 +10,10 @@ function dateTimeParser(datetime) {
     d = new Date(split[2], split[1], split[0]);
     console.log("d:", d.toLocaleDateString());
   }
+  if (datetime.includes("-")) {
+    var split = datetime.split("-");
+    d = new Date(split[0], split[1], split[2]);
+  }
   let yyyy = d.getFullYear();
   console.log("yyyy", yyyy);
   let mm = d.getMonth();

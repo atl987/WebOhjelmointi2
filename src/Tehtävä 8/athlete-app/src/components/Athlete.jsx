@@ -3,62 +3,18 @@ import Accolade from "./Accolade";
 import "@bruceblay/materia-ui/styles.css";
 import { useState } from "react";
 import {
-  Collapsible,
-  CollapsibleTrigger,
   CollapsibleContent,
-  Accordion,
-  AccordionItem,
-  AccordionTrigger,
-  AccordionContent,
-  Button,
-  ButtonGroup,
   Field,
   FieldLabel,
-  FieldDescription,
-  FieldError,
   Input,
 } from "@bruceblay/materia-ui";
 
-function AccoladeLoop(accolade, i, lenght) {
-  console.log("acccoladeLoop");
-  console.log("accolade", accolade);
-  console.log("i", i);
-
-  if (i + 1 !== lenght) {
-    return (
-      <Accolade
-        key={crypto.randomUUID()}
-        accolade={accolade}
-        display="inline"
-      ></Accolade>
-    );
-  } else {
-    var empty = {
-      accolade_id: accolade.accolade_id + 1,
-      athlete_id: accolade.athlete_id,
-    };
-    return (
-      <>
-        <Accolade
-          key={crypto.randomUUID()}
-          accolade={accolade}
-          display="inline"
-        ></Accolade>
-        <Accolade
-          key={crypto.randomUUID()}
-          accolade={empty}
-          display="none"
-        ></Accolade>
-      </>
-    );
-  }
-}
-export default function Athlete({ athlete, setAthletes }) {
-  const [accolades, setAccolades] = useState(athlete.accolades);
-  // const [desc, setDesc] = useState("");
-  // const [rank, setRank] = useState("");
-  // const [date, setDate] = useState("");
-
+export default function Athlete({
+  athlete,
+  setAthletes,
+  accolades,
+  setAccolades,
+}) {
   const { athlete_id } = athlete;
   const [firstname, setFirstname] = useState(athlete.firstname);
   const [surname, setSurname] = useState(athlete.surname);
@@ -172,9 +128,13 @@ export default function Athlete({ athlete, setAthletes }) {
         </Field>
       </CollapsibleContent>
       <CollapsibleContent>Saavutukset:</CollapsibleContent>
-      {accolades.map((accolade, i, accolades) =>
-        AccoladeLoop(accolade, i, accolades.length),
-      )}
+      {accolades.map((accolade) => (
+        <Accolade
+          key={crypto.randomUUID()}
+          accolade={accolade}
+          display="inline"
+        ></Accolade>
+      ))}
       <Accolade
         key={crypto.randomUUID()}
         accolade={{ accolade_id: 0, athlete_id: athlete_id }}

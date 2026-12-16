@@ -1,6 +1,6 @@
 import CONSTANTS from "../constants.js";
 import { CheckInput } from "./InputChecker";
-
+import { useState } from "react";
 import "@bruceblay/materia-ui/styles.css";
 import {
   AlertDialog,
@@ -33,6 +33,22 @@ import {
   ToastTitle,
   toast,
 } from "@ui-sdk/react/toast";
+async function getAllAthletes(setAthletes) {
+  console.log("getAllAthletes start");
+  const fullUrl = "http://localhost:3000/athletes";
+  fetch(fullUrl, {
+    method: "GET",
+  })
+    .then((res) => {
+      if (!res.ok) throw new Error(`Request failed with ${res.status}`);
+      return res.json();
+    })
+    .then((data) => {
+      console.log("data", data);
+      setAthletes(data);
+      // setStatus("ready");
+    });
+}
 async function DeleteClick(athlete_id, athletes, setAthletes) {
   console.log("Poista was clicked, athlete_id:", athlete_id);
   //TODO: http DELETE athlete
@@ -152,27 +168,30 @@ function createAthlete(athlete_id) {
   };
   return athlete;
 }
-function SaveClick(athlete_id) {
+async function SaveClick(athlete, athletes, setAthletes, setAccolades) {
   console.log("Tallenna was clicked");
-  document.getElementById("buttonSave" + athlete_id).disabled = true;
+  document.getElementById("buttonSave" + athlete.athlete_id).disabled = true;
 
-  const athlete = createAthlete(athlete_id);
+  const newAthlete = createAthlete(athlete.athlete_id);
   console.log(athlete);
-  const error = CheckInput(athlete);
+  const error = CheckInput(newAthlete);
   if (error.length === 0) {
     const url = CONSTANTS.URL + CONSTANTS.SERVER_PORT + "/athletes/update";
-    let response = fetch(url, {
+    let response = await fetch(url, {
       method: "PUT",
-      body: JSON.stringify(athlete),
+      body: JSON.stringify(newAthlete),
       headers: { "Content-Type": "application/json" },
     });
 
     if (response.ok) {
+      await getAllAthletes(setAthletes);
+      setAccolades(newAthlete.accolades);
       toast("Urheilijan tietojen tallennus onnistui", { description: "" });
       var valueInputElemtns = document.getElementsByClassName("mako-input");
       for (var i = 0; i < valueInputElemtns.length; i++) {
-        var isThisAthletesInputElement =
-          valueInputElemtns[i].id.endsWith(athlete_id);
+        var isThisAthletesInputElement = valueInputElemtns[i].id.endsWith(
+          athlete.athlete_id,
+        );
         if (isThisAthletesInputElement) {
           valueInputElemtns[i].disabled = true;
         }
@@ -199,6 +218,8 @@ function AddAccoladeClick(athlete_id) {
 }
 
 export default function AthleteBrowse({ athletes, athlete, setAthletes }) {
+  const [accolades, setAccolades] = useState(athlete.accolades);
+
   var name = "athlete" + athlete.athlete_id;
   return (
     <div id={"collapsible" + athlete.athlete_id}>
@@ -215,7 +236,12 @@ export default function AthleteBrowse({ athletes, athlete, setAthletes }) {
           <CollapsibleTrigger>
             {athlete.firstname} {athlete.surname}
           </CollapsibleTrigger>
-          <Athlete athlete={athlete} setAthletes={setAthletes}></Athlete>
+          <Athlete
+            athlete={athlete}
+            setAthletes={setAthletes}
+            accolades={accolades}
+            setAccolades={setAccolades}
+          ></Athlete>
           <CollapsibleContent>
             <ButtonGroup>
               <Button
@@ -228,7 +254,9 @@ export default function AthleteBrowse({ athletes, athlete, setAthletes }) {
               <Button
                 id={"buttonSave" + athlete.athlete_id}
                 className="athlete-button"
-                onClick={() => SaveClick(athlete.athlete_id)}
+                onClick={() =>
+                  SaveClick(athlete, athletes, setAthletes, setAccolades)
+                }
               >
                 Tallenna
               </Button>

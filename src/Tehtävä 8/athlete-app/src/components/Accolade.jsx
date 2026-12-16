@@ -19,13 +19,8 @@ import {
 import { useState } from "react";
 function DeleteClick(accolade_id, athlete_id) {
   console.log("DeleteClick, accolade_id:", accolade_id, athlete_id);
-  //TODO: http DELETE accolade
-  var succesfulDelete = true;
-  if (succesfulDelete) {
-    document.getElementById(
-      "accolade" + athlete_id + accolade_id,
-    ).style.display = "none";
-  }
+  document.getElementById("accolade" + accolade_id + athlete_id).style.display =
+    "none";
 }
 export default function Accolade({ accolade, display }) {
   const { athlete_id, accolade_id } = accolade;
