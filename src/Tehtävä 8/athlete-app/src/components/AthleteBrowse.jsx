@@ -184,7 +184,7 @@ async function SaveClick(athlete, athletes, setAthletes, setAccolades) {
     });
 
     if (response.ok) {
-      await getAllAthletes(setAthletes);
+      //await getAllAthletes(setAthletes);
       setAccolades(newAthlete.accolades);
       toast("Urheilijan tietojen tallennus onnistui", { description: "" });
       var valueInputElemtns = document.getElementsByClassName("mako-input");
@@ -218,8 +218,9 @@ function AddAccoladeClick(athlete_id) {
 }
 
 export default function AthleteBrowse({ athletes, athlete, setAthletes }) {
+  console.log(athlete.accolades);
   const [accolades, setAccolades] = useState(athlete.accolades);
-
+  console.log(accolades);
   var name = "athlete" + athlete.athlete_id;
   return (
     <div id={"collapsible" + athlete.athlete_id}>

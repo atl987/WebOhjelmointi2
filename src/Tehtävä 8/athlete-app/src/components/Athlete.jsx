@@ -9,12 +9,8 @@ import {
   Input,
 } from "@bruceblay/materia-ui";
 
-export default function Athlete({
-  athlete,
-  setAthletes,
-  accolades,
-  setAccolades,
-}) {
+export default function Athlete({ athlete, setAthletes, accolades }) {
+  console.log("athlete.jsx start accolades:", accolades);
   const { athlete_id } = athlete;
   const [firstname, setFirstname] = useState(athlete.firstname);
   const [surname, setSurname] = useState(athlete.surname);
@@ -25,7 +21,6 @@ export default function Athlete({
   const [linktophoto, setLink] = useState(athlete.linktophoto);
   const [sport, setSport] = useState(athlete.sport);
   const setters = [
-    setAccolades,
     // setDesc,
     // setRank,
     // setDate,

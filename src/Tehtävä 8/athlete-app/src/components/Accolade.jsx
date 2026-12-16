@@ -22,14 +22,47 @@ function DeleteClick(accolade_id, athlete_id) {
   document.getElementById("accolade" + accolade_id + athlete_id).style.display =
     "none";
 }
+function DateHelper(date) {
+  console.log("accolade.date", date);
+
+  if (date !== undefined) {
+    var local = "";
+    console.log("(accolade.date.includes(/ )", date.includes("/"));
+    console.log("accolade.date.endsWith(Z)", date.endsWith("Z"));
+    if (date.includes("/") || (!date.endsWith("Z") && date.includes("."))) {
+      var yyyy = date[6] + date[7] + date[8] + date[9];
+      console.log("yyyy", yyyy);
+      var mm = date[3] + date[4];
+      mm = Number(mm) - 1;
+      console.log("mm", mm);
+      var dd = date[0] + date[1];
+      console.log("dd", dd);
+      local = new Date(yyyy, mm, dd).toLocaleDateString();
+    }
+    if (date.endsWith("Z")) {
+      var yyyy = date[0] + date[1] + date[2] + date[3];
+      console.log("yyyy", yyyy);
+      var mm = date[5] + date[6];
+      console.log("mm", mm);
+      var dd = date[8] + date[9];
+      console.log("dd", dd);
+      var newDate = new Date(yyyy, mm, dd);
+      console.log("newDate", newDate);
+      local = newDate.toLocaleDateString();
+      console.log("local:", local);
+    }
+  }
+  if (local === undefined || local.toString() === "Invalid Date") {
+    local = "";
+  }
+  return local;
+}
 export default function Accolade({ accolade, display }) {
   const { athlete_id, accolade_id } = accolade;
   const [desc, setDesc] = useState(accolade.description);
   const [rank, setRank] = useState(accolade.rank);
-  var local = new Date(accolade.date).toLocaleDateString();
-  if (local.toString() === "Invalid Date") {
-    local = "";
-  }
+  var local = DateHelper(accolade.date);
+
   const [date, setDate] = useState(local);
 
   return (
